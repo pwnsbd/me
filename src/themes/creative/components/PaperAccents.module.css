@@ -60,36 +60,39 @@
   transform: rotate(-5deg);
 }
 
-/* Pythagorean triangle — mid right */
+/* Pythagorean triangle — mid right, just left of the golden spiral */
 .pythagoras {
   width: clamp(55px, 6vw, 85px);
   top: 32%;
-  right: 22%;
+  right: calc(min(12%, 200px) + clamp(130px, 15vw, 210px) + 14px);
   transform: rotate(4deg);
 }
 
-/* E = mc² — top center */
+/* E = mc² — top center, left of the camera sketch */
 .emc {
   width: clamp(80px, 9vw, 130px);
   top: 7%;
-  left: 38%;
+  left: 34%;
   transform: rotate(-4deg);
   opacity: 0.2;
 }
 
-/* Fibonacci spiral — right side */
+/* Fibonacci spiral — bottom-right corner, below the joystick */
 .fibonacci {
   width: clamp(70px, 8vw, 120px);
-  top: 54%;
+  top: 80%;
   right: 6%;
   transform: rotate(-6deg);
 }
 
-/* Golden ratio rectangle + spiral — below the camera sketch */
+/* Golden ratio rectangle + spiral — upper right, with the joystick doodle
+   (PaperSketches .gamesSketch, whose top/right mirror these values) hanging
+   just under it. right is capped so on very wide screens it stays clear of
+   the middle of the page. */
 .golden {
   width: clamp(130px, 15vw, 210px);
-  top: 52%;
-  right: 12%;
+  top: 33.5%;
+  right: min(12%, 200px);
   transform: rotate(-4deg);
   opacity: 0.26;
 }
@@ -133,9 +136,9 @@
   opacity: 0.16;
 }
 
-/* सिक्दै जाऊ — right side */
+/* सिक्दै जाऊ — bottom-right corner, over the Fibonacci squares */
 .np4 {
-  top: 56%;
+  top: 82%;
   right: 8%;
   font-size: clamp(13px, 1.5vw, 20px);
   font-weight: 400;
@@ -152,4 +155,13 @@
   transform: rotate(-2deg);
   opacity: 0.17;
   letter-spacing: 0.02em;
+}
+
+/* phones keep the original accent layout (the doodles there are unchanged) */
+@media (max-width: 600px) {
+  .pythagoras { right: 22%; }
+  .emc        { left: 38%; }
+  .fibonacci  { top: 54%; }
+  .golden     { top: 52%; }
+  .np4        { top: 56%; }
 }

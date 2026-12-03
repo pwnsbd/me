@@ -58,6 +58,19 @@ export interface Profile {
   linkedin: string;
 }
 
+export interface GameLink {
+  title: string;
+  blurb: string;
+  url: string;
+}
+
+export interface GamesSite {
+  url: string;
+  label: string;
+  tagline: string;
+  games: GameLink[];
+}
+
 export interface Resume {
   name: string;
   role: string;

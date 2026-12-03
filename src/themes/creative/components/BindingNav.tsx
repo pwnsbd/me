@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
+import { GAMES_SITE } from '../../../content';
 import styles from './BindingNav.module.css';
 
 interface Props { sidebar?: boolean; noIcons?: boolean; }
@@ -13,6 +14,10 @@ export function BindingNav({ sidebar, noIcons }: Props) {
 
   function openPhoto() {
     window.open('https://www.instagram.com/pawan_subedi/', '_blank', 'noopener,noreferrer');
+  }
+
+  function openGames() {
+    window.open(GAMES_SITE.url, '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -76,6 +81,36 @@ export function BindingNav({ sidebar, noIcons }: Props) {
               stroke="var(--ink)" strokeWidth="1.2" fill="none" />
             <circle cx="14" cy="15" r="2.5"
               stroke="var(--ink)" strokeWidth="0.7" fill="none" opacity="0.5" />
+          </g>
+        </svg>
+      </div>
+
+      {/* ── mini joystick → games site ── */}
+      <div
+        className={`${styles.item} ${styles.external}`}
+        onClick={openGames}
+        title="games, chautari.dev"
+        aria-label="games, chautari.dev"
+      >
+        <svg viewBox="0 0 28 28" className={styles.icon} overflow="visible">
+          <g filter="url(#pencil)">
+            {/* box: top, front, side */}
+            <path d="M 2 19 L 6.5 14.5 L 26 14.5 L 21.5 19 Z"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinejoin="round" />
+            <path d="M 2 19 L 2 25 Q 2 26.5 3.5 26.5 L 20 26.5 Q 21.5 26.5 21.5 25 L 21.5 19"
+              stroke="var(--ink)" strokeWidth="1.3" fill="none" />
+            <path d="M 21.5 26.5 L 26 22 L 26 14.5"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinejoin="round" />
+            {/* stick + ball */}
+            <path d="M 10 16.8 L 10 8.5"
+              stroke="var(--ink)" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+            <circle cx="10" cy="5.6" r="3.4"
+              stroke="var(--ink)" strokeWidth="1.2" fill="none" />
+            {/* two buttons */}
+            <ellipse cx="15.5" cy="17.4" rx="1.9" ry="0.9"
+              stroke="var(--ink)" strokeWidth="0.9" fill="none" />
+            <ellipse cx="20.3" cy="15.9" rx="1.9" ry="0.9"
+              stroke="var(--ink)" strokeWidth="0.9" fill="none" />
           </g>
         </svg>
       </div>
