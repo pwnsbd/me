@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PROFILE, PROJECTS, RESUME } from '../../../content';
+import { GAMES_SITE, PROFILE, PROJECTS, RESUME } from '../../../content';
 import { ROUTES } from '../../../core/routes';
 import cvMd from '../../../content/cv-detailed.md?raw';
 import styles from '../home.module.css';
@@ -12,7 +12,7 @@ import { useStrip } from '../useStrip';
 // Strongest work only; experimental projects join once they're released.
 const FEATURED = ['RayForge', 'Rasa', 'Dead’s Rights', 'Words'];
 const AR_GAMES = ['FroggerAR', 'Tower War'];
-const LABELS = ['About me', 'Experience', 'Projects', 'Contact'];
+const LABELS = ['About me', 'Experience', 'Projects', 'Games', 'Contact'];
 const ABOUT = sectionOf(parseMarkdown(cvMd), 'about-me');
 
 export function Home() {
@@ -100,6 +100,21 @@ export function Home() {
           </>
         ))}
         {cell(3, (
+          <>
+            <h2 className={styles.headline}>Play something.</h2>
+            <p className={styles.tagline}>{GAMES_SITE.tagline}</p>
+            <div className={styles.rows}>
+              {GAMES_SITE.games.map((g) => (
+                <a key={g.title} className={styles.row} href={g.url} target="_blank" rel="noopener noreferrer">
+                  <div className={styles.rowTitle}>{g.title}</div>
+                  <div className={styles.rowSub}>{g.blurb}</div>
+                </a>
+              ))}
+            </div>
+            <div className={styles.foot}><a href={GAMES_SITE.url} target="_blank" rel="noopener noreferrer">Visit {GAMES_SITE.label} →</a></div>
+          </>
+        ))}
+        {cell(4, (
           <>
             <h2 className={styles.headline}>Say hi.</h2>
             <div className={styles.contact}>
