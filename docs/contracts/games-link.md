@@ -10,7 +10,7 @@ Goal: visitors on either view can reach the game-development site, chautari.dev,
 - A fifth doodle link: a hand-drawn **joystick / arcade stick** (or a game being played), in the same pencil style as the journal, rocket, tree and camera doodles (same stroke weight, `#pencil` filter, ink colours from the paper tokens).
 - Label **"i do make games"**, styled like the other labels (pencil-blue, dashed underline).
 - Click: the same pencil-circle animation the photo doodle uses, then `window.open(GAMES_SITE.url, '_blank', 'noopener,noreferrer')` after the same delay. It is also a real `<a href target="_blank" rel="noopener noreferrer">` so middle-click and keyboard work.
-- Placement (user, 2026-12-03): the rocket ("i do create") shifts a little left; the joystick sits near the golden-ratio spiral on the right. The other three doodles, the stickman and the name scribble keep their positions. Decorative accents (`PaperAccents`) may shift slightly to make room. No overlap with any doodle or label.
+- Placement (user's annotated screenshot, 2026-12-03, desktop): camera moves left/up to the open top-middle area right of the stickman's head; rocket moves left/down under the mat's bottom-right corner; joystick moves up into the lower half of the golden-ratio area, with the spiral sliding up into the space the camera leaves. Journal, tree, stickman and name scribble keep their positions. Phone layout (≤600px) is unchanged. Decorative accents (`PaperAccents`) may shift slightly to make room. No overlap with any doodle or label.
 - Hover/idle motion, if any, matches the other doodles' and stops under `prefers-reduced-motion`.
 
 **Creative sidebar (`BindingNav`)**
