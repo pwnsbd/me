@@ -85,11 +85,13 @@
   transform: rotate(-6deg);
 }
 
-/* Golden ratio rectangle + spiral — below the camera sketch */
+/* Golden ratio rectangle + spiral — below the camera sketch, with the
+   joystick doodle (PaperSketches .gamesSketch) hanging just under it.
+   right is capped so on very wide screens it stays clear of the rocket. */
 .golden {
   width: clamp(130px, 15vw, 210px);
   top: 52%;
-  right: 12%;
+  right: min(12%, 200px);
   transform: rotate(-4deg);
   opacity: 0.26;
 }

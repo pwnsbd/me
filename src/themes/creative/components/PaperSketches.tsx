@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { GAMES_SITE } from '../../../content';
 import styles from './PaperSketches.module.css';
 
 export function PaperSketches({ onHover, onLeave }: { onHover?: (s: string) => void; onLeave?: () => void }) {
@@ -8,6 +9,7 @@ export function PaperSketches({ onHover, onLeave }: { onHover?: (s: string) => v
   const [circlingPhoto, setCirclingPhoto] = useState(false);
   const [circlingResume, setCirclingResume] = useState(false);
   const [circlingWriting, setCirclingWriting] = useState(false);
+  const [circlingGames, setCirclingGames] = useState(false);
 
   function handleCreateClick() {
     if (circlingCreate) return;
@@ -33,6 +35,14 @@ export function PaperSketches({ onHover, onLeave }: { onHover?: (s: string) => v
     setCirclingPhoto(true);
     setTimeout(() => window.open('https://www.instagram.com/pawan_subedi/', '_blank', 'noopener,noreferrer'), 700);
     setTimeout(() => setCirclingPhoto(false), 800);
+  }
+
+  function handleGamesClick(e: React.MouseEvent) {
+    e.preventDefault();
+    if (circlingGames) return;
+    setCirclingGames(true);
+    setTimeout(() => window.open(GAMES_SITE.url, '_blank', 'noopener,noreferrer'), 700);
+    setTimeout(() => setCirclingGames(false), 800);
   }
 
   return (
@@ -324,6 +334,96 @@ export function PaperSketches({ onHover, onLeave }: { onHover?: (s: string) => v
           {circlingPhoto && (
             <ellipse
               cx="65" cy="72" rx="70" ry="66"
+              stroke="var(--ink)" strokeWidth="2.2" fill="none"
+              filter="url(#pencil)"
+              className={styles.circleAnim}
+              strokeLinecap="round"
+            />
+          )}
+        </svg>
+      </a>
+
+      {/* ── Joystick / games sketch — links to the games site ── */}
+      <a
+        href={GAMES_SITE.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`i do make games, ${GAMES_SITE.label}`}
+        className={`${styles.sketch} ${styles.gamesSketch}`}
+        onClick={handleGamesClick}
+        onMouseEnter={() => onHover?.('games')}
+        onMouseLeave={() => onLeave?.()}
+      >
+        <svg viewBox="0 0 112 124" className={styles.svg} overflow="visible">
+          {/* arcade stick box — black ink strokes */}
+          <g filter="url(#pencil)">
+            {/* top face, seen from a little above */}
+            <path d="M 6 74 L 21.5 58.5 L 104.5 58 L 88.5 74 Z"
+              stroke="var(--ink)" strokeWidth="1.4" fill="none" strokeLinejoin="round" />
+            {/* front face */}
+            <path d="M 6 74 L 6 94 Q 6 98 10 98 L 84.5 98 Q 88.5 98 88.5 94 L 88.5 74"
+              stroke="var(--ink)" strokeWidth="1.5" fill="none" />
+            {/* side face */}
+            <path d="M 88.5 98 L 104.5 82 L 104.5 58"
+              stroke="var(--ink)" strokeWidth="1.3" fill="none" strokeLinejoin="round" />
+            {/* side shading + lip shadow */}
+            <line x1="92" y1="80" x2="101" y2="71" stroke="var(--ink)" strokeWidth="0.8" opacity="0.35" strokeLinecap="round" />
+            <line x1="92" y1="87" x2="101" y2="78" stroke="var(--ink)" strokeWidth="0.8" opacity="0.35" strokeLinecap="round" />
+            <line x1="92" y1="94" x2="101" y2="85" stroke="var(--ink)" strokeWidth="0.8" opacity="0.3" strokeLinecap="round" />
+            <line x1="10" y1="78.5" x2="84" y2="78.5" stroke="var(--ink)" strokeWidth="0.8" opacity="0.3" strokeLinecap="round" />
+            {/* cord curling off the side */}
+            <path d="M 104.5 71 Q 110.5 72.5 109.5 81 Q 108.5 89 111 95"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity="0.8" />
+            {/* dust washer where the stick meets the box */}
+            <ellipse cx="34" cy="66" rx="8" ry="3"
+              stroke="var(--ink)" strokeWidth="1" fill="none" opacity="0.55" />
+            {/* waggle marks either side of the ball — fade out once it really waggles */}
+            <g className={styles.waggleMarks}>
+              <path d="M 18 19 Q 15.5 26 18 33" stroke="var(--ink)" strokeWidth="0.8" fill="none" opacity="0.35" strokeLinecap="round" />
+              <path d="M 13.5 22 Q 11.5 26 13.5 30" stroke="var(--ink)" strokeWidth="0.8" fill="none" opacity="0.25" strokeLinecap="round" />
+              <path d="M 50 19 Q 52.5 26 50 33" stroke="var(--ink)" strokeWidth="0.8" fill="none" opacity="0.35" strokeLinecap="round" />
+              <path d="M 54.5 22 Q 56.5 26 54.5 30" stroke="var(--ink)" strokeWidth="0.8" fill="none" opacity="0.25" strokeLinecap="round" />
+            </g>
+            {/* the stick — waggles on hover */}
+            <g className={styles.stick}>
+              <path d="M 34 66 L 34 37.5"
+                stroke="var(--ink)" strokeWidth="2" fill="none" strokeLinecap="round" />
+              <circle cx="34" cy="26" r="11.5"
+                stroke="var(--ink)" strokeWidth="1.5" fill="none" />
+              <path d="M 26.5 23 Q 28 17.5 33 16.5"
+                stroke="var(--ink)" strokeWidth="1" fill="none" strokeLinecap="round" opacity="0.45" />
+            </g>
+            {/* three buttons — sides stay put, tops press + light up on hover */}
+            <path d="M 49.8 67 L 49.8 69 Q 55 72 60.2 69 L 60.2 67"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+            <path d="M 66.3 64.5 L 66.3 66.5 Q 71.5 69.5 76.7 66.5 L 76.7 64.5"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+            <path d="M 82.3 62 L 82.3 64 Q 87.5 67 92.7 64 L 92.7 62"
+              stroke="var(--ink)" strokeWidth="1.1" fill="none" strokeLinecap="round" />
+            <ellipse cx="55" cy="67" rx="5.2" ry="2.1"
+              stroke="var(--ink)" strokeWidth="1.2" fill="none"
+              className={`${styles.btnTop} ${styles.bt0}`} />
+            <ellipse cx="71.5" cy="64.5" rx="5.2" ry="2.1"
+              stroke="var(--ink)" strokeWidth="1.2" fill="none"
+              className={`${styles.btnTop} ${styles.bt1}`} />
+            <ellipse cx="87.5" cy="62" rx="5.2" ry="2.1"
+              stroke="var(--ink)" strokeWidth="1.2" fill="none"
+              className={`${styles.btnTop} ${styles.bt2}`} />
+          </g>
+
+          {/* pencil-blue label + underline */}
+          <text x="4" y="117" filter="url(#pencil)"
+            fontFamily="'Architects Daughter', cursive"
+            fontSize="15" fill="var(--pencil-blue)">
+            i do make games
+          </text>
+          <path d="M 4 120 Q 52 124 106 121"
+            stroke="var(--pencil-blue)" strokeWidth="1.2" fill="none"
+            strokeLinecap="round" strokeDasharray="3 3"
+            filter="url(#pencil)" opacity="0.7" />
+          {circlingGames && (
+            <ellipse
+              cx="56" cy="61" rx="72" ry="76"
               stroke="var(--ink)" strokeWidth="2.2" fill="none"
               filter="url(#pencil)"
               className={styles.circleAnim}
