@@ -5,6 +5,7 @@ import { ProjectWindow } from '../components/ProjectWindow';
 import { ProjectModal } from '../components/ProjectModal';
 import { ProjectSketch } from '../components/ProjectSketches';
 import { GROUPS, PROJECTS } from '../../../content';
+import { useHorizontalWheel } from '../hooks/useHorizontalWheel';
 import styles from './Projects.module.css';
 
 /* gentle hand-placed tilt, cycled across cards */
@@ -13,6 +14,8 @@ const ROTATIONS = [-3, 2, -2, 3, -1, 1.5, -2.5, 2.5];
 export function Projects() {
   const railRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  useHorizontalWheel(railRef);
 
   /* mouse drag to scroll */
   const dragRef = useRef({ dragging: false, startX: 0, startScroll: 0, moved: false });
@@ -89,7 +92,7 @@ export function Projects() {
         </div>
 
         {/* drag hint */}
-        <div className={styles.hint}>drag to explore →</div>
+        <div className={styles.hint}>drag or scroll to explore →</div>
 
       </div>{/* end .page */}
 

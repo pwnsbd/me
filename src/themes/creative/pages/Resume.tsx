@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SvgFilters } from '../SvgFilters';
 import { BindingNav } from '../components/BindingNav';
+import { useHorizontalWheel } from '../hooks/useHorizontalWheel';
 import styles from './Resume.module.css';
 import { PROFILE, RESUME } from '../../../content';
 import type { ResumeEntry } from '../../../content';
@@ -94,11 +95,7 @@ export function Resume() {
   }
 
   /* vertical wheel → horizontal scroll */
-  function onWheel(e: React.WheelEvent) {
-    const el = railRef.current;
-    if (!el) return;
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) el.scrollLeft += e.deltaY;
-  }
+  useHorizontalWheel(railRef);
 
   /* arrow keys page through the folds */
   useEffect(() => {
@@ -142,7 +139,6 @@ export function Resume() {
           className={styles.scroll}
           ref={railRef}
           onMouseDown={onMouseDown}
-          onWheel={onWheel}
         >
           <div className={styles.flow}>
 
