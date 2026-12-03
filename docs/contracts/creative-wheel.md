@@ -12,7 +12,7 @@ Goal: on a computer, the vertical mouse wheel moves the creative Projects rail (
 - `deltaMode` is normalised: pixels as-is, lines × 16, pages × `el.clientWidth`.
 - At either end (no room left in that direction), the event is NOT consumed, so any vertical page scroll still works.
 - Horizontal trackpad swipes (`|deltaX| ≥ |deltaY|`) are left to the browser.
-- Ignored (not consumed) when the event target is inside an open dialog (`[role="dialog"]`, e.g. `ProjectModal`), or when Ctrl/⌘ is held (pinch-zoom).
+- Ignored (not consumed) while a modal is open (any `[aria-modal="true"]`; `ProjectModal` carries `role="dialog" aria-modal="true"`), or when Ctrl/⌘ is held (pinch-zoom).
 - Dragging keeps working exactly as today.
 - The Projects hint reads "drag or scroll to explore →".
 

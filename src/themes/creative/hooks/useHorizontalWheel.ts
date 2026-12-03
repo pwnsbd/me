@@ -10,7 +10,7 @@ export function useHorizontalWheel(ref: RefObject<HTMLElement | null>) {
       if (!el) return;
       if (e.ctrlKey || e.metaKey) return; // pinch-zoom
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // horizontal swipe: browser handles it
-      if (e.target instanceof Element && e.target.closest('[role="dialog"]')) return;
+      if (document.querySelector('[aria-modal="true"]')) return; // a modal is open: leave the page behind it alone
 
       const delta =
         e.deltaMode === 1 ? e.deltaY * 16 :
